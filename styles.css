@@ -192,3 +192,17 @@ body:has(.composer) .toast{bottom:calc(var(--nav-h) + var(--composer-height) + v
 .field textarea{line-height:1.5}
 .form-submit{min-height:48px;border-radius:24px}
 @media(max-width:350px){.composer,[data-theme="dark"] .composer{width:calc(100% - 14px);gap:5px;padding:7px;grid-template-columns:44px minmax(0,1fr) 48px}.composer input{padding:0 9px}}
+
+/* Mobile keyboard-aware message composer. Visual viewport offsets are set by app.js. */
+.composer,.composer[data-theme="dark"]{align-items:end}
+.composer .message-input{display:block;width:100%;min-width:0;min-height:46px;height:46px;max-height:126px;margin:0;padding:11px 12px;border:1px solid var(--input-border);border-radius:24px;background:var(--input-surface);color:var(--ink);font:inherit;font-size:16px;line-height:22px;resize:none;overflow-y:hidden;overscroll-behavior:contain}
+.composer .message-input::placeholder{color:var(--muted)}
+.composer .message-input:focus{border-color:var(--accent);outline:2px solid var(--gold-soft);outline-offset:1px}
+.composer .composer-attach{margin-bottom:2px}
+main.chat-main{padding-bottom:calc(var(--nav-h) + var(--actual-composer-height,var(--composer-height)) + var(--composer-gap) + 22px + env(safe-area-inset-bottom))}
+body.chat-keyboard .tabbar{display:none}
+body.chat-keyboard .composer{bottom:calc(var(--keyboard-offset,0px) + 8px);border-radius:24px}
+body.chat-keyboard main.chat-main{padding-bottom:calc(var(--keyboard-offset,0px) + var(--actual-composer-height,var(--composer-height)) + 22px)}
+body:has(.composer) .toast{bottom:calc(var(--nav-h) + var(--actual-composer-height,var(--composer-height)) + var(--composer-gap) + 10px + env(safe-area-inset-bottom))}
+body.chat-keyboard .toast{bottom:calc(var(--keyboard-offset,0px) + var(--actual-composer-height,var(--composer-height)) + 20px)}
+@media(max-width:350px){.composer .message-input{padding-left:9px;padding-right:9px}}
