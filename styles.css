@@ -100,7 +100,7 @@ main.chat-main{padding-bottom:calc(var(--nav-h) + 94px + env(safe-area-inset-bot
 .top-tabs,[data-theme="dark"] .top-tabs{background:var(--chrome);margin-top:-12px;padding-top:7px;padding-bottom:8px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .top-tabs .chips{gap:5px}.chip{min-height:44px;font-size:12px;padding:9px 13px;border-radius:22px;transition:background var(--motion),color var(--motion),border-color var(--motion)}
 .chip.active{background:var(--gold);border-color:var(--gold);color:#211b14}
-.feed-heading{align-items:center;gap:6px}.feed-heading .intro{gap:3px}.feed-heading h1{font-size:25px;line-height:1.15}.feed-heading p{font-size:12px}.toolbar-actions{gap:2px;flex-shrink:0}.toolbar-actions .icon-btn{background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.feed-heading{align-items:center;gap:6px}.feed-heading .intro{gap:3px}.feed-heading h1{font-size:25px;line-height:1.15}.feed-heading p{font-size:12px}.toolbar-actions{gap:8px;flex-shrink:0}.toolbar-actions .icon-btn{background:var(--paper);border:1px solid var(--line);color:var(--muted)}
 .dynamic-hero{display:grid;gap:7px;padding:13px 15px 11px;background:var(--hero-surface);border:1px solid var(--hero-border);border-radius:24px;min-width:0}
 .dynamic-hero .eyebrow{font-size:10px;letter-spacing:.8px;min-width:0}
 .role-chip{display:inline-flex;align-items:center;gap:2px;min-height:36px;color:var(--muted);font-size:11px;font-weight:660;flex-shrink:0}.role-chip svg{width:13px;height:13px}
@@ -142,9 +142,9 @@ body:has(dialog[open]){overflow:hidden}
 /* Equal optical spacing in filter chips; app-like quick actions, all visible at 320px. */
 .chip{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:0 14px;line-height:1.2}
 .shortcut-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}
-.shortcut{min-width:0;min-height:76px;padding:6px 2px;display:grid;grid-template-rows:44px auto;align-content:center;justify-items:center;gap:6px;background:transparent;border-radius:16px;text-align:center;white-space:normal;color:var(--ink);font-weight:550;transition:background var(--motion)}
-.shortcut-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:16px;background:var(--paper);border:1px solid var(--line);transition:transform var(--motion),background var(--motion)}
-.shortcut svg{width:21px;height:21px;color:var(--accent)}
+.shortcut{min-width:0;min-height:76px;padding:6px 2px;display:grid;grid-template-rows:48px auto;align-content:center;justify-items:center;gap:6px;background:transparent;border-radius:16px;text-align:center;white-space:normal;color:var(--ink);font-weight:550;transition:background var(--motion)}
+.shortcut-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:17px;background:var(--paper);border:1px solid var(--line);transition:transform var(--motion),background var(--motion)}
+.shortcut svg{width:22px;height:22px;color:var(--accent)}
 .shortcut-label{font-size:11px;line-height:1.2;white-space:nowrap}
 .shortcut:hover .shortcut-icon,.shortcut:focus-visible .shortcut-icon{background:var(--gold-soft)}
 .shortcut:active .shortcut-icon{transform:scale(.92)}

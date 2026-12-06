@@ -1,3 +1,3 @@
 # Alliance Work — mobile forum prototype
 
-Design-only demonstration with fictional data, no backend. Source snapshot: 75f4a884d8fbc6e2736d64b19029ebfbbe23adae.
+Design-only demonstration with fictional data, no backend. Source snapshot: fcb42ff45e75d4953ac0b2a7e430a730fa28250e.
