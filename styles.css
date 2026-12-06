@@ -142,9 +142,9 @@ body:has(dialog[open]){overflow:hidden}
 /* Equal optical spacing in filter chips; app-like quick actions, all visible at 320px. */
 .chip{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:0 14px;line-height:1.2}
 .shortcut-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}
-.shortcut{min-width:0;min-height:76px;padding:6px 2px;display:grid;grid-template-rows:48px auto;align-content:center;justify-items:center;gap:6px;background:transparent;border-radius:16px;text-align:center;white-space:normal;color:var(--ink);font-weight:550;transition:background var(--motion)}
-.shortcut-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:17px;background:var(--paper);border:1px solid var(--line);transition:transform var(--motion),background var(--motion)}
-.shortcut svg{width:22px;height:22px;color:var(--accent)}
+.shortcut{min-width:0;min-height:76px;padding:6px 2px;display:grid;grid-template-rows:56px auto;align-content:center;justify-items:center;gap:6px;background:transparent;border-radius:16px;text-align:center;white-space:normal;color:var(--ink);font-weight:550;transition:background var(--motion)}
+.shortcut-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:19px;background:var(--paper);border:1px solid var(--line);transition:transform var(--motion),background var(--motion)}
+.shortcut svg{width:25px;height:25px;color:var(--accent)}
 .shortcut-label{font-size:11px;line-height:1.2;white-space:nowrap}
 .shortcut:hover .shortcut-icon,.shortcut:focus-visible .shortcut-icon{background:var(--gold-soft)}
 .shortcut:active .shortcut-icon{transform:scale(.92)}
