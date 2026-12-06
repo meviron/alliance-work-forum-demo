@@ -152,3 +152,20 @@ body:has(dialog[open]){overflow:hidden}
 .fab-button svg{width:26px;height:26px;stroke-width:2}
 .fab-button:active{border-radius:50%;transform:scale(.94)}
 @media(max-width:350px){.shortcut-label{font-size:10px}.shortcut-rail{gap:2px}}
+
+/* Minimal feed toolbar: a single modal combines filtering and sorting. */
+.toolbar-actions .filter-active{background:var(--gold-soft);color:var(--accent);border-color:var(--hero-border)}
+.filter-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.feed-choice-group{min-width:0;margin:10px 0 14px;padding:0;border:0}
+.feed-choice-group legend{padding:0 4px 5px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+.feed-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 12px;border-radius:12px;color:var(--ink);font-size:14px;cursor:pointer}
+.feed-choice:has(input:checked){background:var(--gold-soft);color:var(--accent);font-weight:680}
+.feed-choice input{width:20px;height:20px;flex-shrink:0;margin:0;accent-color:var(--accent)}
+.feed-sheet-actions{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--paper)}
+[data-action="refresh-feed"].refreshing svg{animation:refresh-spin .65s linear infinite}
+[data-action="refresh-feed"]:disabled{opacity:.7}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+.pull-indicator{position:fixed;z-index:18;top:calc(var(--bar-h) + env(safe-area-inset-top) + 2px);left:50%;display:flex;align-items:center;gap:7px;border-radius:24px;padding:8px 13px;background:var(--paper);color:var(--accent);border:1px solid var(--line);box-shadow:var(--floating-shadow);font-size:12px;pointer-events:none;white-space:nowrap}
+.pull-indicator[hidden]{display:none}.pull-indicator svg{width:18px;height:18px}
+body:has(#feed-list){overscroll-behavior-y:contain}
+@media(prefers-reduced-motion:reduce){[data-action="refresh-feed"].refreshing svg{animation:none}}
