@@ -169,3 +169,26 @@ body:has(dialog[open]){overflow:hidden}
 .pull-indicator[hidden]{display:none}.pull-indicator svg{width:18px;height:18px}
 body:has(#feed-list){overscroll-behavior-y:contain}
 @media(prefers-reduced-motion:reduce){[data-action="refresh-feed"].refreshing svg{animation:none}}
+
+/* Unified floating composer: same surface, outline and inset as the app navigation. */
+:root{--composer-height:64px;--composer-gap:8px;--input-surface:#f5f4f0;--input-border:#e1ded7}
+:root[data-theme="dark"]{--input-surface:#181b1e;--input-border:#393d42}
+.composer,[data-theme="dark"] .composer{width:min(calc(100% - 20px),540px);max-width:540px;bottom:calc(10px + 70px + var(--composer-gap) + env(safe-area-inset-bottom));display:grid;grid-template-columns:44px minmax(0,1fr) 48px;align-items:center;gap:6px;min-height:var(--composer-height);padding:7px;border:1px solid var(--line);border-radius:26px;background:var(--floating);box-shadow:var(--floating-shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.composer .composer-attach{width:44px;height:44px;min-width:44px;display:grid;place-items:center;padding:0;border-radius:50%;background:var(--gold-soft);color:var(--accent)}
+.composer .composer-attach svg{width:21px;height:21px}
+.composer input,[data-theme="dark"] .composer input{width:100%;min-width:0;height:46px;min-height:46px;margin:0;padding:0 12px;border:1px solid var(--input-border);border-radius:24px;background:var(--input-surface);color:var(--ink);font-size:16px;line-height:1.3}
+.composer input:focus{border-color:var(--accent);outline:2px solid var(--gold-soft);outline-offset:1px}
+.composer .send,[data-theme="dark"] .composer .send{display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;background:var(--gold);color:#211b14;transition:transform var(--motion)}
+.composer .send svg{width:24px;height:24px;display:block;margin:0;transform:none}
+.composer .send:active{transform:scale(.94);border-radius:50%}
+main.chat-main{padding-bottom:calc(var(--nav-h) + var(--composer-height) + var(--composer-gap) + 22px + env(safe-area-inset-bottom))}
+body:has(.composer) .toast{bottom:calc(var(--nav-h) + var(--composer-height) + var(--composer-gap) + 10px + env(safe-area-inset-bottom))}
+.attachment-control{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 12px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--input-surface);color:var(--ink);font-size:13px;font-weight:650}
+.attachment-control .tile-icon{width:36px;height:36px;border-radius:13px}
+.attachment-control .tile-icon svg{width:19px;height:19px}
+.attachment-plus{width:19px;height:19px;color:var(--accent)}
+.attachment-control:hover{border-color:var(--accent)}
+.field input:not([hidden]),.field textarea,.picker-control{border-radius:16px;font-size:16px}
+.field textarea{line-height:1.5}
+.form-submit{min-height:48px;border-radius:24px}
+@media(max-width:350px){.composer,[data-theme="dark"] .composer{width:calc(100% - 14px);gap:5px;padding:7px;grid-template-columns:44px minmax(0,1fr) 48px}.composer input{padding:0 9px}}
