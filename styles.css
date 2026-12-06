@@ -114,6 +114,7 @@ main.chat-main{padding-bottom:calc(var(--nav-h) + 94px + env(safe-area-inset-bot
 .tabbar,[data-theme="dark"] .tabbar{width:min(calc(100% - 20px),540px);bottom:calc(10px + env(safe-area-inset-bottom));min-height:70px;padding:5px 3px 6px;border:1px solid var(--line);border-radius:26px;background:var(--floating);box-shadow:var(--floating-shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .tab{min-height:56px;font-size:10px;gap:3px;border-radius:20px;transition:color var(--motion)}.tab .tab-icon{width:46px;height:33px;border-radius:18px;transition:background var(--motion),border-radius var(--motion)}
 .tab.active .tab-icon{background:var(--gold-soft);border-radius:15px}.tab.active svg{stroke-width:2.1}
+.tab .development-icon{width:27px;height:27px;transform:translate(1px,-1px)}
 .fab{position:fixed;z-index:24;bottom:calc(var(--nav-h) + 8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),528px);display:flex;justify-content:flex-end;pointer-events:none}
 .fab[hidden]{display:none}.fab-button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:12px 17px;border-radius:19px;background:var(--gold);color:#211b14;box-shadow:0 5px 18px #0003;font-size:14px;font-weight:740;pointer-events:auto;transition:transform var(--motion),border-radius var(--motion)}
 .fab-button:active{transform:scale(.96);border-radius:27px}
