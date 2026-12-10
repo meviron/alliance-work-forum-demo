@@ -37,6 +37,19 @@
 }
 [data-layout="desktop"] body.has-fab #content { padding-bottom:86px; }
 
+.desktop-footer { display:none; }
+[data-layout="desktop"] .desktop-footer {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px;
+  min-width:0; margin-top:6px; padding:12px 0 0;
+  border-top:1px solid var(--line); color:var(--muted);
+  font-size:13px; line-height:1.45;
+}
+.desktop-footer-brand { color:var(--ink); font-weight:650; }
+.desktop-footer nav { display:flex; flex-wrap:wrap; gap:2px 16px; }
+.desktop-footer a { display:inline-block; padding-block:6px; }
+.desktop-footer a:hover,
+.desktop-footer a:focus-visible { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+
 @media (min-width:960px) {
   [data-layout="desktop"] {
     --desktop-header:64px;
@@ -86,7 +99,7 @@
   [data-layout="desktop"] .shortcut { min-height:78px; }
   [data-layout="desktop"] .shortcut-label { font-size:13px; }
   [data-layout="desktop"] #feed-list > .panel:has(> .topic) {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:12px;
     background:none; border:0; box-shadow:none; overflow:visible;
   }
   [data-layout="desktop"] #feed-list > .panel > .topic {
@@ -94,7 +107,21 @@
     border-radius:18px; background:var(--paper);
   }
   [data-layout="desktop"] #feed-list > .panel > .topic:hover { border-color:var(--accent); }
-  [data-layout="desktop"] #feed-list .topic-foot { margin-top:auto; padding-top:12px; }
+  [data-layout="desktop"] #feed-list .topic h3 { overflow-wrap:anywhere; }
+  [data-layout="desktop"] #feed-list .topic-foot { margin-top:0; padding-top:10px; }
+  [data-layout="desktop"] #feed-list > .panel > .topic:has(> .photo-pair) {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(118px,12vw,166px); column-gap:12px;
+    grid-template-areas:"author author" "title photos" "summary photos" "meta meta";
+    align-items:start;
+  }
+  [data-layout="desktop"] #feed-list .topic-author { grid-area:author; }
+  [data-layout="desktop"] #feed-list .topic h3 { grid-area:title; }
+  [data-layout="desktop"] #feed-list .topic p { grid-area:summary; }
+  [data-layout="desktop"] #feed-list .topic-foot { grid-area:meta; }
+  [data-layout="desktop"] #feed-list .topic .photo-pair { grid-area:photos; margin:0; gap:4px; }
+  [data-layout="desktop"] #feed-list .topic .photo-pair figure { border-radius:8px; }
+  [data-layout="desktop"] #feed-list .topic .photo-pair img { height:64px; display:block; }
+  [data-layout="desktop"] #feed-list .topic .photo-pair figcaption { left:3px; bottom:3px; padding:2px 4px; }
   [data-layout="desktop"] .topic-full p,
   [data-layout="desktop"] .reply p,
   [data-layout="desktop"] .article p,
