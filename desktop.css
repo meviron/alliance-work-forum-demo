@@ -99,7 +99,7 @@
   [data-layout="desktop"] .shortcut { min-height:78px; }
   [data-layout="desktop"] .shortcut-label { font-size:13px; }
   [data-layout="desktop"] #feed-list > .panel:has(> .topic) {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:12px;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:12px;
     background:none; border:0; box-shadow:none; overflow:visible;
   }
   [data-layout="desktop"] #feed-list > .panel > .topic {
@@ -108,10 +108,11 @@
   }
   [data-layout="desktop"] #feed-list > .panel > .topic:hover { border-color:var(--accent); }
   [data-layout="desktop"] #feed-list .topic h3 { overflow-wrap:anywhere; }
-  [data-layout="desktop"] #feed-list .topic-foot { margin-top:0; padding-top:10px; }
+  [data-layout="desktop"] #feed-list .topic-foot { margin-top:auto; padding-top:10px; }
   [data-layout="desktop"] #feed-list > .panel > .topic:has(> .photo-pair) {
     display:grid; grid-template-columns:minmax(0,1fr) clamp(118px,12vw,166px); column-gap:12px;
     grid-template-areas:"author author" "title photos" "summary photos" "meta meta";
+    grid-template-rows:auto auto 1fr auto;
     align-items:start;
   }
   [data-layout="desktop"] #feed-list .topic-author { grid-area:author; }
