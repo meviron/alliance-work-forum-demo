@@ -124,7 +124,6 @@ main.chat-main{padding-bottom:calc(var(--nav-h) + 94px + env(safe-area-inset-bot
 .btn{min-height:48px;border-radius:16px;transition:filter var(--motion),transform var(--motion)}.btn:active{transform:scale(.98)}.action{min-height:44px}
 .search-box{border-radius:23px;min-height:52px}.search-form{padding:0 5px 0 14px}.search-form .icon-btn{width:44px;height:44px}.search-form input::-webkit-search-cancel-button{display:none}
 .search-scopes{padding-bottom:3px}
-.picker-control{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.picker-control svg{width:18px;height:18px;color:var(--muted)}
 .sheet{border-radius:28px 28px 0 0;max-height:88dvh;overscroll-behavior:contain}
 .sheet[open]{animation:sheet-in 180ms ease-out}.sheet-heading{margin-bottom:5px}.sheet-caption{padding:4px 0 11px}.sheet-group{margin-top:13px}.sheet-group .group-title{padding:4px 0;color:var(--muted)}
 .sheet .choice-row{min-height:58px}.choice-check{color:var(--accent)}
@@ -189,7 +188,7 @@ body:has(.composer) .toast{bottom:calc(var(--nav-h) + var(--composer-height) + v
 .attachment-control .tile-icon svg{width:19px;height:19px}
 .attachment-plus{width:19px;height:19px;color:var(--accent)}
 .attachment-control:hover{border-color:var(--accent)}
-.field input:not([hidden]),.field textarea,.picker-control{border-radius:16px;font-size:16px}
+.field input:not([hidden]),.field textarea{border-radius:16px;font-size:16px}
 .field textarea{line-height:1.5}
 .form-submit{min-height:48px;border-radius:24px}
 @media(max-width:350px){.composer,[data-theme="dark"] .composer{width:calc(100% - 14px);gap:5px;padding:7px;grid-template-columns:44px minmax(0,1fr) 48px}.composer input{padding:0 9px}}
@@ -207,3 +206,53 @@ body.chat-keyboard main.chat-main{padding-bottom:calc(var(--keyboard-offset,0px)
 body:has(.composer) .toast{bottom:calc(var(--nav-h) + var(--actual-composer-height,var(--composer-height)) + var(--composer-gap) + 10px + env(safe-area-inset-bottom))}
 body.chat-keyboard .toast{bottom:calc(var(--keyboard-offset,0px) + var(--actual-composer-height,var(--composer-height)) + 20px)}
 @media(max-width:350px){.composer .message-input{padding-left:9px;padding-right:9px}}
+
+/* Live forum reuses the approved design; no fictional counters or guest navigation. */
+body.live-guest #tabbar{display:none}
+body.live-guest main{padding-bottom:32px}
+.live-forum .live-body{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.live-forum .live-error{font-size:13px;color:var(--ink);border-left:3px solid #c85c54;padding-left:9px}
+.live-forum .live-error:empty{display:none}
+.live-forum .profile-card .avatar{width:64px;height:64px;font-size:23px}
+.live-forum #live-list .empty{padding:16px}
+.live-forum #live-pager:empty{display:none}
+.live-forum #live-pager:not(:empty){margin-top:12px}
+.live-forum #live-pager .btn{width:100%}
+.live-forum .author-line .grow{min-width:0;overflow-wrap:anywhere}
+.live-forum .topic-author .tag{flex-shrink:0}
+.live-forum .topic h3,.live-forum .intro h1,.live-forum .profile-card h2{overflow-wrap:anywhere}
+
+/* Lesson typography and shared dropdown/disclosure design. */
+.lesson-material h2{margin-top:1.15em}.lesson-material ul,.lesson-material ol{padding-inline-start:1.35em}.lesson-material li+li{margin-top:.45em}
+.disclosure-list{display:grid;gap:8px;min-width:0}
+.disclosure{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.dropdown-trigger{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:10px;align-items:center;min-height:60px;width:100%;padding:13px 12px;cursor:pointer;font-size:15px;font-weight:650;line-height:1.45;text-align:left;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:background .16s ease}
+.dropdown-trigger.dropdown-numbered{grid-template-columns:30px minmax(0,1fr) 32px}
+.picker-control.dropdown-trigger{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.dropdown-trigger::-webkit-details-marker{display:none}
+.dropdown-trigger::marker{content:""}
+.dropdown-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:12px}
+.dropdown-number{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--gold-soft);color:var(--accent);font-size:13px;font-weight:750}
+.dropdown-label{min-width:0;overflow-wrap:anywhere}
+.dropdown-arrow{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);color:var(--muted)}
+.dropdown-arrow::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .16s ease}
+.disclosure[open]{border-color:var(--gold)}
+.disclosure[open]>.dropdown-trigger{background:var(--gold-soft)}
+.disclosure[open]>.dropdown-trigger .dropdown-arrow{color:var(--accent)}
+.disclosure[open]>.dropdown-trigger .dropdown-arrow::after{transform:translateY(2px) rotate(225deg)}
+.disclosure-body{padding:14px 14px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.disclosure-caption{display:block;color:var(--green);font-size:12px;font-weight:750;margin-bottom:5px}
+.disclosure .disclosure-body p{margin:0;line-height:1.55}
+@media (hover:hover){.dropdown-trigger:hover,.picker-control.dropdown-trigger:hover{background:var(--gold-soft)}}
+@media (prefers-reduced-motion:reduce){.dropdown-trigger,.dropdown-arrow::after{transition:none}}
+
+/* Demo group history and author supplements. */
+.bubble-sender{display:block;color:var(--accent);font-size:12px;font-weight:720;margin-bottom:4px}.bubble-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.author-supplement{background:var(--bg)}
+
+/* Addressed replies: one compact inline label, no nested threads. */
+.reply-reference{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:32px;margin:2px 0;padding:4px 0;color:var(--accent);font-size:13px;font-weight:650;line-height:1.35;text-align:left;background:none}
+.reply-reference svg{width:15px;height:15px;flex-shrink:0}
+.reply-reference span{min-width:0;overflow-wrap:anywhere}
+button.reply-reference:hover{text-decoration:underline}
+.reply[data-reply-anchor]{scroll-margin-top:12px}
+.reply[data-reply-anchor]:focus{outline:2px solid var(--gold);outline-offset:-2px;border-radius:10px}
